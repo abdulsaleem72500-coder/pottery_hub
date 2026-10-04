@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --color-clay-50: #faf6f0;
+  --color-clay-100: #f5ebe0;
+  --color-clay-200: #e8d5c4;
+  --color-clay-300: #d9bca0;
+  --color-clay-400: #c69b76;
+  --color-clay-500: #b87d54;
+  --color-clay-600: #a06642;
+  --color-clay-700: #825036;
+  --color-clay-800: #6b4230;
+  --color-clay-900: #583628;
+  --color-terracotta: #c65d3a;
+  --color-terracotta-dark: #a04a2e;
+  --color-cream: #fdf8f2;
+  --color-sage: #8a9a7b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-cream);
+    color: #3d2e22;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-terracotta-dark hover:shadow-lg active:scale-95;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-clay-300 bg-transparent px-6 py-3 text-sm font-semibold text-clay-700 transition-all duration-300 hover:border-clay-500 hover:bg-clay-100 active:scale-95;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-terracotta bg-transparent px-6 py-3 text-sm font-semibold text-terracotta transition-all duration-300 hover:bg-terracotta hover:text-white active:scale-95;
+  }
+  .card {
+    @apply rounded-2xl bg-white shadow-sm transition-all duration-300 hover:shadow-xl;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-clay-200 bg-white px-4 py-3 text-sm text-clay-900 outline-none transition-all duration-200 placeholder:text-clay-400 focus:border-terracotta focus:ring-2 focus:ring-terracotta/20;
+  }
+  .section-padding {
+    @apply px-4 py-16 sm:px-6 lg:px-8;
+  }
+  .container-max {
+    @apply mx-auto max-w-7xl;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-clay-50);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-clay-300);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-clay-400);
+}
